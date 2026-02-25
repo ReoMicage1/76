@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Свечи Теплый Дом | Ручная работа</title>
+    <!-- Подключаем шрифт Inter для современного минималистичного вида -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок (соцсети, сердечки и т.д.) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #faf7f2; /* очень теплый, почти белый фон */
+            color: #2e2a24;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка как в Telegram канале — минимализм */
+        .header {
+            background-color: #fffcf8;
+            border-bottom: 1px solid #f0eae1;
+            padding: 24px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .header-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: #3d3529;
+        }
+
+        .logo h1 i {
+            color: #e3b38b;
+            font-size: 2rem;
+            margin-right: 6px;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            color: #7e6e5d;
+            font-weight: 300;
+            margin-top: 6px;
+        }
+
+        .tg-channel-badge {
+            background-color: #2a2a2a;
+            padding: 10px 22px;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+            border: 1px solid #3d3529;
+        }
+
+        .tg-channel-badge i {
+            font-size: 1.3rem;
+            color: #27a7e7;
+        }
+
+        .tg-channel-badge:hover {
+            background-color: #3d3529;
+        }
+
+        /* Hero / новинка — крупное фото как в Naturel */
+        .novelty-section {
+            padding: 50px 0 30px;
+        }
+
+        .novelty-card {
+            display: flex;
+            flex-wrap: wrap;
+            background: #fffcf8;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+            border: 1px solid #f0e3d6;
+        }
+
+        .novelty-img {
+            flex: 1 1 50%;
+            min-height: 340px;
+            background-color: #e9dbd0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" height="100%"><rect width="300" height="300" fill="%23e3d5c9"/><circle cx="150" cy="150" r="70" fill="%23d6c0af"/><circle cx="120" cy="130" r="10" fill="%23fff1e4"/><circle cx="180" cy="170" r="8" fill="%23ffffff99"/><rect x="140" y="200" width="20" height="60" fill="%23b09683"/><circle cx="150" cy="200" r="16" fill="%23f5e1d3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 20px;
+        }
+
+        /* Имитация качественного фото — добавим иконку "фото" */
+        .photo-note {
+            background: rgba(255,255,245,0.7);
+            backdrop-filter: blur(4px);
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #2e2a24;
+        }
+
+        .novelty-info {
+            flex: 1 1 50%;
+            padding: 48px 42px;
+        }
+
+        .badge-new {
+            display: inline-block;
+            background-color: #e8d9cc;
+            color: #4f3f32;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 60px;
+            margin-bottom: 18px;
+            border: 1px solid #dccbbd;
+        }
+
+        .novelty-title {
+            font-size: 2.5rem;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .novelty-desc {
+            font-size: 1.1rem;
+            color: #6a5f53;
+            margin: 20px 0 16px;
+        }
+
+        .price-big {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #2e2a24;
+            margin: 20px 0;
+        }
+
+        .btn-order {
+            background-color: #2e2a24;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 18px 42px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            margin-top: 16px;
+            border: 1px solid #4b3f32;
+        }
+
+        .btn-order i {
+            font-size: 1.3rem;
+        }
+
+        .btn-order:hover {
+            background-color: #4f3f32;
+        }
+
+        .review-quote {
+            margin-top: 30px;
+            font-style: italic;
+            border-left: 4px solid #e3b38b;
+            padding-left: 20px;
+            color: #5b4e40;
+        }
+
+        /* Блок преимуществ (минимализм + иконки) */
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin: 70px 0;
+        }
+
+        .benefit-item {
+            text-align: center;
+        }
+
+        .benefit-icon {
+            font-size: 2.4rem;
+            color: #c9ad93;
+            margin-bottom: 15px;
+        }
+
+        .benefit-item h3 {
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+
+        .benefit-item p {
+            color: #665b4f;
+        }
+
+        /* Каталог ароматов — карточки товаров (Story style) */
+        .catalog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin: 60px 0 30px;
+        }
+
+        .catalog-header h2 {
+            font-size: 2rem;
+            font-weight: 400;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 36px;
+            padding: 24px 18px 18px;
+            border: 1px solid #f0e3d6;
+            transition: transform 0.2s;
+            text-align: center;
+            box-shadow: 0 6px 14px #ede3d9;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-emoji {
+            font-size: 4rem;
+            background: #f7ede4;
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+        }
+
+        .product-card h3 {
+            font-weight: 500;
+            font-size: 1.3rem;
+        }
+
+        .product-card p {
+            color: #8a7b6b;
+            margin: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .product-price {
+            font-weight: 600;
+            margin: 12px 0 8px;
+            color: #2e2a24;
+        }
+
+        .btn-small {
+            background: #f2e8e0;
+            border: none;
+            border-radius: 40px;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            color: #2e2a24;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-small i {
+            margin-right: 6px;
+        }
+
+        .btn-small:hover {
+            background: #e3d5c8;
+        }
+
+        /* Интерактивная зона (Cosmo style) */
+        .interactive-zone {
+            background: #f3ede7;
+            border-radius: 60px;
+            padding: 50px 40px;
+            margin: 70px 0;
+            text-align: center;
+        }
+
+        .interactive-zone h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .poll-preview {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0 30px;
+        }
+
+        .poll-option {
+            background: white;
+            border-radius: 80px;
+            padding: 14px 28px;
+            border: 1px solid #dacfc4;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: default;
+            box-shadow: 0 4px 8px #e2d6cb;
+        }
+
+        .poll-option i {
+            color: #b0896e;
+        }
+
+        .competition-badge {
+            background: #dccbbc;
+            padding: 20px;
+            border-radius: 60px;
+            max-width: 400px;
+            margin: 30px auto 0;
+        }
+
+        /* Доставка */
+        .delivery {
+            display: flex;
+            flex-wrap: wrap;
+            background: #fffcf8;
+            border-radius: 48px;
+            padding: 44px;
+            border: 1px solid #eddacb;
+            margin: 50px 0;
+        }
+
+        .delivery-info {
+            flex: 1 1 250px;
+        }
+
+        .delivery-info h3 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .delivery-info ul {
+            list-style: none;
+        }
+
+        .delivery-info li {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .delivery-info i {
+            color: #bca688;
+            width: 28px;
+            font-size: 1.3rem;
+        }
+
+        .cta-contact {
+            flex: 1 1 250px;
+            background: #f5ede6;
+            border-radius: 42px;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .contact-btn {
+            background: #2e2a24;
+            border: none;
+            border-radius: 60px;
+            padding: 18px 32px;
+            color: white;
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+
+        .footer {
+            background: #ede3d9;
+            padding: 30px 0;
+            border-radius: 40px 40px 0 0;
+            text-align: center;
+            color: #4e443b;
+        }
+
+        .footer a {
+            color: #2e2a24;
+            text-decoration: none;
+            border-bottom: 1px dotted;
+        }
+
+        /* Адаптация */
+        @media (max-width: 700px) {
+            .novelty-info { padding: 30px 20px; }
+            .novelty-title { font-size: 2rem; }
+            .header-content { flex-direction: column; align-items: start; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка профиля как в Telegram канале (минимализм Naturel) -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <h1><i class="fas fa-fire"></i> Теплый Дом 🕯️</h1>
+                <div class="tagline">Ароматные свечи из натуральной сои. Создаем уют в вашем доме. Доставка по ст. Ленинградской.</div>
+            </div>
+            <a href="#" class="tg-channel-badge"><i class="fab fa-telegram-plane"></i> Перейти в канал</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Блок новинки (скрин поста: фото + текст) -->
+        <section class="novelty-section">
+            <div class="novelty-card">
+                <div class="novelty-img">
+                    <span class="photo-note"><i class="fas fa-camera"></i> деревянный стол, свеча</span>
+                </div>
+                <div class="novelty-info">
+                    <span class="badge-new">🍃 новинка</span>
+                    <h2 class="novelty-title">Лавандовый сон 🌿</h2>
+                    <p class="novelty-desc">Снимает стресс после учебы или работы. Мягкий аромат лаванды и сандала.</p>
+                    <div class="price-big">500 ₽ / 200 мл</div>
+                    <a href="#" class="btn-order"><i class="fas fa-paper-plane"></i> Заказать @svechi_house</a>
+                    <div class="review-quote">
+                        “Зажгла вечером — тревога ушла. Пахнет дорого, как в спа.”
+                        <div style="margin-top:8px; font-style: normal;">— Анна, подписчик</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества (экологичность / качество) как в Naturel -->
+        <section class="benefits">
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fas fa-leaf"></i></div>
+                <h3>100% соя</h3>
+                <p>Натуральный воск без копоти и химии. Безопасно для детей и животных.</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fas fa-clock"></i></div>
+                <h3>до 40 часов</h3>
+                <p>Равномерное горение. Аромат сохраняется до самого фитилька.</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon"><i class="fas fa-hand-sparkles"></i></div>
+                <h3>Ручная работа</h3>
+                <p>Каждая свеча создана с теплом в станице Ленинградской.</p>
+            </div>
+        </section>
+
+        <!-- Каталог ароматов (вдохновлено Story: обзоры / анонсы) -->
+        <div class="catalog-header">
+            <h2>✧ все ароматы ✧</h2>
+            <span style="color:#826f5e;">анонсы новинок — в Telegram</span>
+        </div>
+        <div class="catalog-grid">
+            <div class="product-card">
+                <div class="product-emoji">🍋</div>
+                <h3>Цитрусовый бриз</h3>
+                <p>грейпфрут, мята</p>
+                <div class="product-price">450 ₽</div>
+                <a href="#" class="btn-small"><i class="fas fa-shopping-bag"></i> заказать</a>
+            </div>
+            <div class="product-card">
+                <div class="product-emoji">🍦</div>
+                <h3>Ванильный пломбир</h3>
+                <p>сладкий, уютный</p>
+                <div class="product-price">450 ₽</div>
+                <a href="#" class="btn-small"><i class="fas fa-shopping-bag"></i> заказать</a>
+            </div>
+            <div class="product-card">
+                <div class="product-emoji">🌲</div>
+                <h3>Древесный мох</h3>
+                <p>кедр, пачули</p>
+                <div class="product-price">500 ₽</div>
+                <a href="#" class="btn-small"><i class="fas fa-shopping-bag"></i> заказать</a>
+            </div>
+            <div class="product-card">
+                <div class="product-emoji">☕</div>
+                <h3>Пряный чай</h3>
+                <p>имбирь, корица</p>
+                <div class="product-price">500 ₽</div>
+                <a href="#" class="btn-small"><i class="fas fa-shopping-bag"></i> заказать</a>
+            </div>
+            <div class="product-card">
+                <div class="product-emoji">💜</div>
+                <h3>Лавандовый сон</h3>
+                <p>новинка!</p>
+                <div class="product-price">500 ₽</div>
+                <a href="#" class="btn-small"><i class="fas fa-shopping-bag"></i> заказать</a>
+            </div>
+        </div>
+
+        <!-- Интерактивная зона (Cosmo: опросы, конкурсы) -->
+        <section class="interactive-zone">
+            <h2>💬 мы в Telegram</h2>
+            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Выбираем ароматы вместе! Голосуйте в нашем канале</p>
+
+            <div class="poll-preview">
+                <span class="poll-option"><i class="fas fa-vote-yea"></i> Лаванда 78%</span>
+                <span class="poll-option"><i class="fas fa-vote-yea"></i> Корица 22%</span>
+            </div>
+            <p style="opacity:0.7;">Новый опрос каждую неделю</p>
+
+            <div class="competition-badge">
+                <i class="fas fa-gift" style="font-size:2rem; margin-right:12px;"></i>
+                <strong>КОНКУРС:</strong> Подпишись и выиграй набор свечей! Итоги в пятницу.
+            </div>
+            <a href="#" class="btn-order" style="margin-top: 30px; background: #bca688;"><i class="fab fa-telegram-plane"></i> Участвовать</a>
+        </section>
+
+        <!-- Доставка и контакты -->
+        <section class="delivery">
+            <div class="delivery-info">
+                <h3>🚚 доставка по ст. Ленинградской</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Самовывоз — бесплатно</li>
+                    <li><i class="fas fa-motorcycle"></i> Курьер по станице — от 50 ₽</li>
+                    <li><i class="fas fa-truck"></i> Бесплатно от 1500 ₽</li>
+                    <li><i class="fas fa-credit-card"></i> Наличные / перевод</li>
+                </ul>
+            </div>
+            <div class="cta-contact">
+                <i class="fas fa-envelope" style="font-size: 3rem; color: #c9b09b;"></i>
+                <h4>Есть вопросы? Напишите!</h4>
+                <a href="#" class="contact-btn"><i class="fas fa-paper-plane"></i> @svechi_house</a>
+                <p style="font-size: 0.9rem;">отвечаем быстро, упаковываем с любовью</p>
+            </div>
+        </section>
+
+        <!-- Ссылка на канал повторно -->
+        <div style="text-align: center; margin: 20px 0 40px;">
+            <a href="#" class="tg-channel-badge" style="background:#bca688; border-color:#ab947f;"><i class="fab fa-telegram-plane"></i> t.me/svechi_house</a>
+        </div>
+
+    </main>
+
+    <!-- Футер с имитацией подписи -->
+    <footer class="footer">
+        <p>🕯️ Свечи ручной работы «Теплый Дом» — тепло натурального воска.</p>
+        <p>ст. Ленинградская | <a href="#"><i class="fab fa-telegram"></i> Telegram канал</a></p>
+        <p style="font-size:0.8rem; margin-top:20px;">✧ реальные отзывы и обзоры в stories ✧</p>
+    </footer>
+
+</body>
+</html>
